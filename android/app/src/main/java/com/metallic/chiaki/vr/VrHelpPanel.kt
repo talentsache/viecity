@@ -20,10 +20,10 @@ import java.nio.ByteBuffer
 object VrHelpPanel
 {
 	const val WIDTH = 1600
-	const val HEIGHT = 430
+	const val HEIGHT = 500
 
 	private val entries = listOf(
-		"A" to "First person",
+		"A" to "First person at garage",
 		"B" to "PS button",
 		"Right stick click" to "Touchpad",
 		"Right stick up / down" to "Screen size",
@@ -31,7 +31,8 @@ object VrHelpPanel
 		"Right grip" to "Head camera mode",
 		"Left stick" to "D-pad",
 		"Left grip" to "Create",
-		"Left trigger" to "Leave to settings"
+		"Left trigger" to "Leave to settings",
+		"Right stick sideways" to "Old first person"
 	)
 
 	fun render(context: Context): ByteBuffer
@@ -62,7 +63,7 @@ object VrHelpPanel
 		val columnWidth = (WIDTH - left - 40f) / columns
 		entries.forEachIndexed { index, (k, v) ->
 			val x = left + (index % columns) * columnWidth
-			val y = 150f + (index / columns) * 100f
+			val y = 150f + (index / columns) * 92f
 			canvas.drawText(k, x, y, key)
 			canvas.drawText(v, x, y + 42f, value)
 		}

@@ -95,7 +95,8 @@ data class VrTuning(
  *  Menu held + l. stick   -> D-pad
  *  Menu held + r. click   -> Touchpad
  *  Menu held + r. stick   -> screen smaller/larger (up/down)
- *  Menu held + A          -> first person button sequence
+ *  Menu held + A          -> first person button sequence (garage exit)
+ *  Menu held + r. stick   -> old first person button sequence (sideways)
  *  Menu held + B          -> PS button
  *  Menu held + r. trigger -> recenter screen
  *  Menu held + r. grip    -> switch head camera: follow, peek, off
@@ -134,6 +135,7 @@ class VrInputMapper(val tuning: VrTuning = VrTuning())
 	private var leaveAsked = false
 	private var comboTriggerWasDown = false
 	private var comboGripWasDown = false
+	private var comboSideWasDown = false
 
 	fun map(frame: XrFrame, nowNs: Long): ControllerState
 	{
@@ -208,10 +210,18 @@ class VrInputMapper(val tuning: VrTuning = VrTuning())
 			comboGripWasDown = rightGripDown
 			if(justPressed and XrFrame.BTN_A != 0)
 			{
-				macro.start(ButtonMacro.egoView(), nowNs)
-				onNotice?.invoke("Trying first person")
+				macro.start(ButtonMacro.garageView(), nowNs)
+				onNotice?.invoke("Trying first person at the garage exit")
 				menuUsedAsModifier = true
 			}
+			val sideDown = abs(frame.rightX) > 0.8f && abs(frame.rightY) < 0.4f
+			if(sideDown && !comboSideWasDown)
+			{
+				macro.start(ButtonMacro.egoView(), nowNs)
+				onNotice?.invoke("Trying the old first person glitch")
+				menuUsedAsModifier = true
+			}
+			comboSideWasDown = sideDown
 		}
 		else
 		{
@@ -231,13 +241,16 @@ class VrInputMapper(val tuning: VrTuning = VrTuning())
 		{
 			comboTriggerWasDown = false
 			comboGripWasDown = false
+			comboSideWasDown = false
 			if(frame.leftGrip > 0.6f) buttons = buttons or ControllerState.BUTTON_L1
 			if(frame.rightGrip > 0.6f) buttons = buttons or ControllerState.BUTTON_R1
 		}
 
-		state.buttons = state.buttons or buttons or macro.buttons(nowNs)
+		val step = macro.current(nowNs)
+		state.buttons = state.buttons or buttons or (step?.buttons ?: 0U)
 		state.l2State = if(menu) 0U else (frame.leftTrigger.coerceIn(0f, 1f) * 255f).toInt().toUByte()
-		state.r2State = if(menu) 0U else (frame.rightTrigger.coerceIn(0f, 1f) * 255f).toInt().toUByte()
+		val r2 = if(menu) 0 else (frame.rightTrigger.coerceIn(0f, 1f) * 255f).toInt()
+		state.r2State = maxOf(r2, step?.r2 ?: 0).toUByte()
 		state.leftX = stick(lx)
 		state.leftY = stick(ly)
 
@@ -334,7 +347,8 @@ class VrInputMapper(val tuning: VrTuning = VrTuning())
  */
 class ButtonMacro
 {
-	data class Step(val buttons: UInt, val durationMs: Int)
+	/** r2 is the pull of the right trigger, 0 to 255. */
+	data class Step(val buttons: UInt, val durationMs: Int, val r2: Int = 0)
 
 	private var steps: List<Step> = emptyList()
 	private var startNs = 0L
@@ -349,19 +363,19 @@ class ButtonMacro
 	}
 
 	@Synchronized
-	fun buttons(nowNs: Long): UInt
+	fun current(nowNs: Long): Step?
 	{
 		if(steps.isEmpty())
-			return 0U
+			return null
 		var t = (nowNs - startNs) / 1_000_000L
 		for(step in steps)
 		{
 			if(t < step.durationMs)
-				return step.buttons
+				return step
 			t -= step.durationMs
 		}
 		steps = emptyList()
-		return 0U
+		return null
 	}
 
 	companion object
@@ -371,6 +385,7 @@ class ButtonMacro
 		 * Form: "U:120,_:900,O:70,T:45,_:45". Letters can be combined ("OT:60").
 		 * U D L R D-pad, X Cross, O Circle, S Square, Y Triangle, T Touchpad,
 		 * P Options, 1 L1, 2 R1, _ nothing.
+		 * A third number is the pull of R2 from 0 to 255 ("O:100:128").
 		 */
 		fun parse(spec: String): List<Step> = spec.split(",").mapNotNull { part ->
 			val pieces = part.trim().split(":")
@@ -393,11 +408,27 @@ class ButtonMacro
 					'2' -> ControllerState.BUTTON_R1
 					else -> 0U
 				}
-			Step(buttons, ms)
+			Step(buttons, ms, pieces.getOrNull(2)?.toIntOrNull()?.coerceIn(0, 255) ?: 0)
 		}
 
 		/**
-		 * First person in GTA 6, as of 24.11.2026: in the car, pull out the phone (D-pad up),
+		 * First person in GTA 6 at the garage exit, reported to work on game version 1.003.001:
+		 * in a car right in front of the exit line, pull out the phone (D-pad up), then tap R2
+		 * and press Circle at the same moment. The player does the setup and the positioning, see README.
+		 *
+		 * NOT tested on the game by us. The inputs come from public videos and player reports
+		 * (https://www.youtube.com/watch?v=8KeoHuYOqiI). None of them gives a duration or a trigger
+		 * strength, so tapMs and tapPull are starting values to tune.
+		 */
+		fun garageView(phoneWaitMs: Int = 1800, tapMs: Int = 100, tapPull: Int = 128): List<Step> = listOf(
+			Step(ControllerState.BUTTON_DPAD_UP, 150),
+			Step(0U, phoneWaitMs),
+			Step(ControllerState.BUTTON_MOON, tapMs, tapPull)
+		)
+
+		/**
+		 * The old way to first person, closed by the game update of 30.11.2026 (PS5 01.003.000).
+		 * Only for consoles still on an older version. As of 24.11.2026: in the car, pull out the phone (D-pad up),
 		 * put it away with Circle and press the camera button exactly once while putting it away.
 		 * Requirement in the game: touchpad button changed from "Map" to "Camera".
 		 *

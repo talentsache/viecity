@@ -7,7 +7,7 @@
 <p align="center">
   <b>Grand Theft Auto VI on your Meta Quest.</b><br>
   PS5 Remote Play on a giant curved screen, Touch controllers instead of a DualSense,<br>
-  your head as the camera and one button for first person.
+  your head as the camera and a button for the first-person glitch.
 </p>
 
 <p align="center">
@@ -37,7 +37,7 @@
   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~   V R   ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
 ```
 
-**VIE City VR** puts you in front of **GTA 6** with a headset on. It streams your PS5 to the Quest, hangs the picture on a huge curved screen and tells the console that a DualSense is connected. Sit in the car with Jason and Lucia, look around Vice City by turning your head and flip to first person with a single combo.
+**VIE City VR** puts you in front of **GTA 6** with a headset on. It streams your PS5 to the Quest, hangs the picture on a huge curved screen and tells the console that a DualSense is connected. Sit in the car with Jason and Lucia, look around Vice City by turning your head and try the first-person glitch without fumbling for the buttons.
 
 It is tuned for **Grand Theft Auto VI** (GTA VI, GTA 6), and it works with every other PS5 and PS4 game too.
 
@@ -50,7 +50,7 @@ It is tuned for **Grand Theft Auto VI** (GTA VI, GTA 6), and it works with every
 - 👀 **Head as camera.** Turn your head and the in-game camera turns with you.
 - 🚗 **A mode for driving.** The screen stays put, small head movements just look across the picture, and a clear look to the side holds the camera there.
 - 🔫 **Aim with your hand.** While you hold the left trigger, the right controller steers the camera.
-- 🥽 **First person on one button.** The app plays the first-person glitch for GTA VI with the timing measured on the game.
+- 🥽 **Help with first person.** The app presses the buttons of the first-person glitch for GTA VI. The first one was patched, the new one needs a garage and patience. [Read this first](#-first-person-in-gta-vi).
 - 📳 **Rumble.** PS5 rumble arrives in your hands.
 - 🔑 **Sign in with PlayStation.** Pairing needs no Account ID lookup and no typing of codes you cannot read in a headset.
 - ⚡ **Quick start.** Once paired, the app connects as soon as it opens.
@@ -99,7 +99,8 @@ Hold the **left menu button** for everything else. While you hold it, a panel un
 
 | Menu + … | Does |
 |---|---|
-| A | 🥽 First-person button sequence |
+| A | 🥽 First-person button sequence at the garage exit |
+| Right stick left or right | Old first-person sequence, only for game versions before 30 November 2026 |
 | B | PS button |
 | Right stick click | Touchpad button |
 | Right stick up or down | Screen smaller or larger |
@@ -119,19 +120,46 @@ In the game settings turn the camera and aim sensitivity up and the acceleration
 
 ## 🥽 First person in GTA VI
 
-GTA VI ships without a first-person view. Players found a glitch that locks the camera inside the car, and the timing is tight. VIE City VR presses the buttons for you.
+GTA VI ships without a first-person view. Players found glitches that lock the camera inside the car, and Rockstar keeps closing them. This is where things stand on 23 December 2026:
+
+| Game version on PS5 | What is reported |
+|---|---|
+| Before 01.003.000 | The old phone and touchpad glitch works. The demo clip above shows it. |
+| 01.003.000 (30 November 2026) | The old glitch is closed. |
+| 1.003.001 (8 December 2026) | A new one at the garage exit works for many players and not at all for others. |
+
+> 🧪 **The garage sequence is untested on our side.** The buttons come from public videos by [RatedLive](https://www.youtube.com/watch?v=8KeoHuYOqiI), [Jay Dunna](https://www.youtube.com/watch?v=W8zKHgBPNc4) and [FullMetul](https://www.youtube.com/watch?v=up6DtwW3MfI) and from player comments. None of them gives exact times, so the length and strength of the trigger tap are our guess. Some players get it on the first try, others gave up after 50.
+
+> 📦 The `v0.1.0` APK in the releases still has only the old sequence, on Menu + A. For the garage sequence build the app yourself until the next release.
+
+### At the garage exit
+
+1. Save by hand.
+2. You need a garage and at least two registered personal cars. Park one inside. Fill every other slot too, most guides say that matters.
+3. Park the second car right in front of the garage, until the game says the parking spots are assigned.
+4. Walk in and get into a car inside. Creep forward until your icon on the minimap touches the exit line, but do not drive out.
+5. With the phone put away, hold the left menu button and press **A**. The app raises the phone, waits, then taps R2 and presses circle at the same moment.
+6. Nothing happened? Roll forward a tiny bit and press the combo again, until the screen flashes and the car leaves the garage. If the view stays in first person through the flash, it worked. If not, drive back and set it up again.
+
+It is said to last in the car and on foot. To get back to the normal camera, load your save. Players also report that a repair shop, refuelling or changing clothes ends it. Leave the binoculars alone while it is active, they can make your hands or body disappear.
+
+### Without a glitch
+
+In the game settings under **Camera** set **Phone Display** to **First Person**, sit at the wheel and raise the phone (Menu + left stick up). The camera moves to the driver's seat for as long as the phone is up. The phone covers part of the view, but this is part of the game and needs no timing.
+
+### The old glitch
+
+Only for a PS5 that never got the update of 30 November 2026.
 
 1. In the game settings change the **touchpad button** from **Map** to **Camera**.
 2. Sit in a car with the phone put away.
-3. Hold the left menu button and press **A**.
+3. Hold the left menu button and push the **right stick** left or right.
 
-The app raises the phone, puts it away and presses the camera button 150 ms after the circle press starts. That timing was measured on the game on 24 November 2026.
+The app raises the phone, puts it away and presses the camera button 150 ms after the circle press starts. That timing was measured on the game on 24 November 2026. To get back, switch between Jason and Lucia while the two are apart, or load a save.
 
 Things to know:
 
-- 🔁 To get back to the normal camera, switch between Jason and Lucia. That only works while the two are apart, not when they stand next to each other.
-- 💾 If you cannot switch, loading a save brings the normal camera back too. Save by hand first.
-- 🩹 Rockstar can close the glitch with any update. Then the button does nothing.
+- 🩹 Rockstar can close any of these with the next update. Then the button does nothing useful.
 - 🧍 Use it in single player. Automated input may break the rules online.
 
 <p align="center">
@@ -154,7 +182,12 @@ adb shell am broadcast -a com.talentsache.viecity.TUNE --es radius 2.0 --es angl
 
 # play any button sequence: letters are buttons, numbers are milliseconds
 adb shell am broadcast -a com.talentsache.viecity.TUNE --es macro "U:150,_:1800,O:100,_:50,T:80"
+
+# the garage sequence, a third number is the pull of R2 from 0 to 255
+adb shell am broadcast -a com.talentsache.viecity.TUNE --es macro "U:150,_:1800,O:100:128"
 ```
+
+If the garage sequence works for you with other numbers, please open an issue and tell us which.
 
 Macro letters: `U D L R` d-pad, `X` cross, `O` circle, `S` square, `Y` triangle, `T` touchpad, `P` options, `1` L1, `2` R1, `_` nothing. Letters can be combined, for example `OT:60`.
 
@@ -189,7 +222,7 @@ The rest of the tree is chiaki-ng as it is upstream, so their fixes can be merge
 ## 🙏 Credits
 
 - [chiaki-ng](https://github.com/streetpea/chiaki-ng) by Street Pea and contributors, and the original [Chiaki](https://git.sr.ht/~thestr4ng3r/chiaki) by Florian Märkl. The whole Remote Play connection is their work. This project would not exist without them.
-- The first-person glitch was found by oneboyler and OrangeGuy.
+- The original first-person glitch was found by oneboyler and OrangeGuy. The garage sequence follows the videos by RatedLive, Jay Dunna and FullMetul.
 - Built in Vienna by a GTA fan of the first hour. 🇦🇹
 
 ## 📜 License
